@@ -3,7 +3,10 @@ import { DataCards } from "@/features/products/data";
 export function ProductsPage() {
   return (
     <div>
-      <h1 className="text-center mb-5 font-bold">Pantallas</h1>
+      <p className="text-center text-md font-semibold lg:text-lg  mb-5 ">
+        ¡ Pantallas streaming disponibles{" "}
+        <span className="font-bold text-yellow-500">X 30 días </span> !
+      </p>
       <div className="flex flex-wrap justify-center gap-5">
         {DataCards.map((data) => (
           <CardsProducts props={data} key={data.id} />
