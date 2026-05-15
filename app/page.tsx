@@ -1,8 +1,12 @@
 import { ProductsPage } from "@/features/products/components";
+import Header from "@/features/header";
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <ProductsPage />
+    <div>
+      <div className="flex flex-col gap-5">
+        <Header />
+        <ProductsPage />
+      </div>
     </div>
   );
 }

@@ -4,16 +4,19 @@ import { PropCards } from "@/features/products/interface/card";
 export function CardsProducts({ props }: PropCards) {
   return (
     <div>
-      <div className="border gap-5 border-gray-500 rounded-md p-5 flex flex-col justify-center items-center">
-        <Image
-          src={props.image}
-          width={100}
-          height={400}
-          alt={props.imageName}
-        />
+      <div className="w-35 h-70 lg:w-70 lg:hover lg:scale-95 p-3 border shadow-gray-600 shadow-md text-sm gap-5 border-gray-500 rounded-md  flex flex-col justify-center items-center">
+        <div className="flex flex-col flex-1 gap-5 justify-center items-center">
+          <Image
+            src={props.image}
+            width={100}
+            height={100}
+            alt={props.imageName}
+          />
+          <p className="text-center">{props.name}</p>
+        </div>
+
         <div>
-          <p>{props.name}</p>
-          <p className="bg-black text-white px-2 py-1 rounded-sm">
+          <p className="bg-black w-20 text-center text-white px-2 py-1 rounded-sm">
             $ {props.price}
           </p>
         </div>
