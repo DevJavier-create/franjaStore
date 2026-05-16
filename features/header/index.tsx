@@ -7,6 +7,7 @@ export default function Header() {
         width={40}
         height={40}
         alt="Logo de Franja Store"
+        priority
       />
       <h1 className="text-4xl font-bold  ">Franja Store</h1>
     </header>

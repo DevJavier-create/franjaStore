@@ -7,5 +7,6 @@ export interface ProductDetails{
 }
 
 export interface PropCards{
-    props:ProductDetails
+    props:ProductDetails,
+    priority?: boolean
 }

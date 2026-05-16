@@ -8,8 +8,8 @@ export function ProductsPage() {
         <span className="font-bold text-yellow-500">X 30 días </span> !
       </p>
       <div className="flex flex-wrap justify-center gap-5">
-        {DataCards.map((data) => (
-          <CardsProducts props={data} key={data.id} />
+        {DataCards.map((data, index) => (
+          <CardsProducts props={data} key={data.id} priority={index < 6} />
         ))}
       </div>
     </div>
