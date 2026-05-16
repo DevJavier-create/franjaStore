@@ -15,9 +15,9 @@ export function CardsProducts({ props }: PropCards) {
     <div>
       <div
         onClick={() => saludo()}
-        className="w-35 h-90 lg:h-80 lg:w-70 lg:hover lg:scale-95 p-5 border shadow-gray-600 shadow-md text-sm gap-5 border-gray-500 rounded-md  flex flex-col justify-center items-center cursor-pointer"
+        className="w-35 text-black h-90 lg:h-80 lg:w-70 lg:hover lg:scale-95 p-5 border shadow-gray-600 shadow-md text-sm gap-5 border-gray-500 rounded-md  flex flex-col justify-center items-center cursor-pointer"
       >
-        <div className="flex flex-col flex-1 gap-5 justify-center items-center">
+        <div className="flex bg-white flex-col flex-1 gap-5 justify-center items-center">
           <Image
             src={props.image}
             width={100}

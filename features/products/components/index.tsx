@@ -3,7 +3,7 @@ import { DataCards } from "@/features/products/data";
 export function ProductsPage() {
   return (
     <div>
-      <p className="text-center text-md font-semibold lg:text-lg  mb-5 ">
+      <p className="text-center text-black text-md font-semibold lg:text-lg  mb-5 ">
         ¡ Pantallas streaming disponibles{" "}
         <span className="font-bold text-yellow-500">X 30 días </span> !
       </p>
