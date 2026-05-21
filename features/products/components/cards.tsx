@@ -40,7 +40,8 @@ export function CardsProducts({ props, priority }: PropCards) {
           alt="WhatsApp"
           className="object-cover"
         />
-        <p>¡Contactanos!</p>
+        <p className="font-semibold">¡Clic aqui!</p>
+        <p>Contactanos</p>
       </div>
     </a>
   );

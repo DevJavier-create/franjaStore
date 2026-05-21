@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 @AGENTS.md
 
@@ -18,40 +18,45 @@ No test suite is configured.
 
 ## Stack
 
-- **Next.js 16.2.6** with App Router — see AGENTS.md warning about breaking changes
-- **React 19.2.4**
+- **Next.js 15** with App Router — see AGENTS.md warning about breaking changes
+- **React 19**
 - **Tailwind CSS v4** — configured via `@tailwindcss/postcss` (no `tailwind.config.js`); theme tokens defined in `app/globals.css` using `@theme inline`
 - **TypeScript**
 - **ESLint 9** flat config (`eslint.config.mjs`)
 
 ## Architecture
 
-The app is organized around a feature-based structure under `features/`:
+Feature-based structure under `features/`:
 
 ```
-app/                        # Next.js App Router entry points
-  layout.tsx                # Root layout — registers Inter (--font-body) and Playfair Display (--font-title)
-  page.tsx                  # Home page — composes Header + ProductsPage
-  globals.css               # Tailwind v4 import + CSS custom properties for colors and fonts
+app/
+  layout.tsx        # Root layout — registers Inter (--font-body) and Playfair Display (--font-title)
+  page.tsx          # Home page — composes Header + ProductsPage
+  globals.css       # Tailwind v4 import, CSS custom properties, dark mode via prefers-color-scheme
 
 features/
   header/
-    index.tsx               # Site header with logo and brand name
+    index.tsx       # Black header bar with logo and brand name
   products/
     components/
-      index.tsx             # ProductsPage — maps DataCards to CardsProducts
-      cards.tsx             # CardsProducts — clicking a card opens a WhatsApp chat (client component)
+      index.tsx     # ProductsPage — maps DataCards array to CardsProducts
+      cards.tsx     # CardsProducts — renders an <a> tag that opens a WhatsApp chat URL
     data/
-      index.ts              # Static product catalog (DataCards array)
+      index.ts      # Static product catalog (DataCards array) — edit here to add/remove products
     interface/
-      card.tsx              # ProductDetails and PropCards TypeScript interfaces
+      card.tsx      # ProductDetails and PropCards TypeScript interfaces
+
+public/             # Static images for product logos (netflix1.png, disney.jpg, etc.)
 ```
 
-Product data is static — all catalog changes are made directly in `features/products/data/index.ts`. There is no backend or database.
+Product data is static — all catalog changes are made in `features/products/data/index.ts`. There is no backend or database. The catalog sells streaming subscriptions (Netflix, Disney+, Max, etc.) and digital tools (ChatGPT Plus, Gemini AI, Canva Pro).
 
 ## Key Conventions
 
 - Path alias `@/` maps to the project root.
-- Fonts are consumed via CSS variables (`font-body`, `font-title`) applied in `layout.tsx` and referenced in `globals.css`.
-- Cards are client components (`"use client"`) because they use `window.open` for WhatsApp contact. The WhatsApp number is hardcoded in `features/products/components/cards.tsx` as `+573222738079`.
-- Prices are in Colombian pesos (COP).
+- Fonts are consumed via CSS variables (`--font-body`, `--font-title`) set in `layout.tsx` and referenced in `globals.css`. All headings use `--font-title` (Playfair Display); body text uses `--font-body` (Inter).
+- Dark mode is handled in `globals.css` via `@media (prefers-color-scheme: dark)` — no JS toggle.
+- `CardsProducts` is a server component that renders an `<a>` tag linking to `https://wa.me/<WA_NUMBER>`. The WhatsApp number is the constant `WA_NUMBER = "573222738079"` in `features/products/components/cards.tsx`.
+- Prices are in Colombian pesos (COP), displayed as integers (no decimals).
+- The first 6 product cards receive `priority={true}` on their `<Image>` for LCP optimization; the rest lazy-load.
+- Product images must be placed in `public/` and referenced by their filename in `DataCards[].image`.
